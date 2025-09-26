@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Layout helpers */
+.app-shell {
+  @apply min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+}
+.topbar {
+  @apply sticky top-0 z-40 backdrop-blur bg-white/70 dark:bg-slate-900/60 border-b border-slate-200/60 dark:border-slate-800;
+}
+.sidebar {
+  @apply hidden lg:block w-64 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 backdrop-blur;
+}
+.main {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+}
+
+/* Cards */
+.card {
+  @apply rounded-2xl shadow-sm bg-white dark:bg-slate-900 ring-1 ring-slate-200/70 dark:ring-slate-800 p-5;
+}
+.card-muted {
+  @apply rounded-2xl bg-gradient-to-br from-slate-50 to-white dark:from-slate-950 dark:to-slate-900 ring-1 ring-slate-200/60 dark:ring-slate-800 p-5;
+}
+
+/* Buttons & inputs */
+.btn {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90 transition;
+}
+.btn-ghost {
+  @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition;
+}
+.input, .select {
+  @apply border rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800;
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ring-1 ring-inset;
+}
+.badge.ok { @apply bg-green-50 text-green-700 ring-green-200 dark:bg-green-950/40 dark:text-green-300 dark:ring-green-900; }
+.badge.warn { @apply bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-900; }
+.badge.danger { @apply bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:ring-rose-900; }
+.badge.info { @apply bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:ring-sky-900; }
+
+/* Table */
+.table {
+  @apply w-full text-sm;
+}
+.table thead th {
+  @apply sticky top-0 bg-white dark:bg-slate-900 z-10 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-800 p-2;
+}
+.table tbody td {
+  @apply border-b border-slate-100 dark:border-slate-800 p-2;
+}
+
+/* Nice gradients for KPI tiles */
+.kpi-gradient {
+  background: radial-gradient(120% 120% at 10% -20%, rgba(59,130,246,0.15) 0%, rgba(99,102,241,0.12) 35%, rgba(0,0,0,0) 70%);
+}
+
+/* Turn off sticky header when needed */
+.table.no-sticky thead th { position: static; }
+
+/* Right-align numbers with tabular digits */
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Center whole table by default */
+.table.center thead th,
+.table.center tbody td {
+  text-align: center;
+  vertical-align: middle;
+}
+
